@@ -1,0 +1,17 @@
+title: Volleyball League Data Simulator
+
+summary: This project involves building a medium-scale Python application that simulates an object-based or relational-style database using in-memory data structures (such as lists of objects) in a technology-agnostic way. The theme centers on managing volleyball-related data such as teams, players, matches, and statistics. No external database or framework should be used; instead, relationships (one-to-many, many-to-many) must be modeled explicitly through object references or identifiers. Rules include enforcing basic data integrity (unique IDs, valid relationships), supporting CRUD-like operations, and keeping the design modular and extensible.
+
+components: 1. Player management (create, update, remove, list players)
+2. Team management (assign players to teams, manage rosters)
+3. Match scheduling and results tracking
+4. Statistics aggregation (player and team performance)
+5. In-memory data store abstraction that simulates a database
+
+steps: 1. Define the core domain objects (such as Player, Team, Match) and identify their attributes and relationships.
+2. Design an in-memory data store layer using lists and simple lookup mechanisms to simulate tables and relations.
+3. Implement basic creation and retrieval operations for each object type, ensuring unique identification and valid links.
+4. Add update and deletion logic while maintaining referential consistency between related objects.
+5. Build higher-level operations that use multiple objects together, such as scheduling a match or calculating team statistics.
+6. Introduce validation rules and error handling to enforce project constraints and realistic volleyball logic.
+7. Organize the code into modules and test the interactions to confirm the simulated database behaves predictably.

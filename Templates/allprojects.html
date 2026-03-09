@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/allprojects">All Projects</a>
+        <a href="/projectMaker">Make Project</a>
+        <a href="/logout">Log out</a>
+        <a href="/productivity">Productivity</a>
+    </nav>
+    <h2>My Projects</h1>
+    <script>
+        var projects = [
+            {
+                projectId: 1, 
+                UserId: "user-123", 
+                Title: "Deployment Tracker", 
+                Summary: "Tracks step and component progress"
+            }
+        ];
+        fetch('/getprojects')
+        .then(response => response.json())
+        .then(data => {
+            projects = data;
+            console.log(data);
+        for (const project of projects) {
+            const p = document.createElement('p');
+            p.innerHTML = `${project.Title}`;
+            document.body.appendChild(p);
+            const button = document.createElement('button');
+            button.innerHTML = "Get Project";
+            button.onclick = function() {
+                getProject(project.projectId,project.Title,project.Summary);
+            };
+            document.body.appendChild(button);
+        }
+        function getProject(projectId,title,summary) {
+            localStorage.setItem('projectId', projectId);
+            localStorage.setItem('projectTitle', title);
+            localStorage.setItem('projectSummary', summary);
+            console.log(localStorage.getItem('projectId'), localStorage.getItem('projectTitle'), localStorage.getItem('projectSummary'));
+            window.location.href = '/project';
+        }
+    });
+
+
+    </script>
+        
+</body>
+</html>

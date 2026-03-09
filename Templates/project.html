@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+        .chart-container { position: relative; height: 320px; margin: 1rem 0; }
+        #productivityList { list-style: none; padding: 0; margin-top: 0.5rem; }
+        #productivityList li { padding: 0.25rem 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/allprojects">All Projects</a>
+        <a href="/projectMaker">Make Project</a>
+        <a href="/logout">Log out</a>
+        <a href="/productivity">Productivity</a>
+    </nav>
+    <h1 id="projectTitle">Project Title</h1>
+    <p id="projectStatus">Project Status: </p>
+    <p id="projectSummary">Project Summary: </p>
+    <p>Project Components: 
+        <ul id="projectComponents">
+        </ul>
+    </p>
+    <p>Project Steps: 
+        <ol id="projectSteps">
+
+        </ol>
+    </p>
+    <p>Activity over time (events per day)</p>
+    <div class="chart-container">
+        <canvas id="productivityChart"></canvas>
+    </div>
+    <ul id="productivityList"></ul>
+    <details>
+        <summary>Project Events</summary>
+        <ol id="projectEvents">
+        </ol>
+    </details>
+    <select id="stepEvent">
+        <option value="0">Select an Step Action</option>
+        <option value="create_step">Create Step</option>
+        <option value="delete_step">Delete Step</option>
+        <option value="update_step">Update Step</option>
+    </select><br>
+    <input type="text" id="stepDescription" placeholder="Step Description"><br>
+    <input type="number" id="stepNumber" placeholder="Step Number"><br>
+    <button onclick="stepAction()" id="stepEventButton">Step Event</button><br>
+    <select id="componentEvent">
+        <option value="0">Select an Component Action</option>
+        <option value="create_component">Create Component</option>
+        <option value="delete_component">Delete Component</option>
+        <option value="update_component">Update Component</option>
+    </select><br>
+    <input type="text" id="componentName" placeholder="Component Name"><br>
+    <input type="text" id="componentNewName" placeholder="Component New Name"><br>
+    <button onclick="componentAction()" id="componentEventButton">Component Event</button><br>
+    <label>Step Number: <input type="number" id="stepNum" placeholder="Step Number Submission"></label><br>
+    <label>Put zip file here</label>
+    <a href="/instructions">How to format your zip</a><br>
+    <input type="file" id="zipfile" accept=".zip">
+    <button onclick="uploadZip()" type="button" id="submit">Submit</button>
+    <script>
+        const projectId = Number(localStorage.getItem('projectId'));
+        console.log(projectId);
+        function idemKey(){ return 'idem-'+Date.now()+'-'+Math.random().toString(36).slice(2); }
+        function stepAction(){
+            const stepEvent = document.getElementById('stepEvent');
+            const stepDescription = document.getElementById('stepDescription');
+            const stepNumber = document.getElementById('stepNumber');
+            const stepNumberValue = stepNumber.value-1;
+            const stepEventButton = document.getElementById('stepEventButton');
+            stepEventButton.addEventListener('click', () => {
+                fetch('/stepAction', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey() },
+                    body: JSON.stringify({projectId: projectId, stepEvent: stepEvent.value, stepDescription: stepDescription.value, stepNumber: stepNumberValue})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    window.location.reload();
+                });
+            });
+        }
+        function componentAction(){
+            const componentEvent = document.getElementById('componentEvent');
+            const componentName = document.getElementById('componentName');
+            const componentNewName = document.getElementById('componentNewName');
+            const componentEventButton = document.getElementById('componentEventButton');
+            componentEventButton.addEventListener('click', () => {
+                fetch('/componentAction', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey() },
+                    body: JSON.stringify({projectId: projectId, componentEvent: componentEvent.value, componentName: componentName.value, componentDescription: componentNewName.value})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    window.location.reload();
+                });
+            });
+        }
+        // const projectComponents = localStorage.getItem('projectComponents');
+        fetch('/getproject', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey() },
+            body: JSON.stringify({projectId: localStorage.getItem('projectId')})
+        })
+        .then(response => response.json())
+        .then(data => {
+            projectSteps = data.steps;
+            projectComponents = data.components;
+            projectTitle = data.title;
+            projectSummary = data.summary;
+            projectEvents = data.allEvents;
+            projectStatus = data.status;
+            document.getElementById('projectTitle').innerHTML = `Title: ${projectTitle}`;
+            document.getElementById('projectStatus').innerHTML = `Status: ${projectStatus}`;
+            document.getElementById('projectSummary').innerHTML = `Summary: ${projectSummary}`;
+            for (const step of projectSteps) {
+                const li = document.createElement('li');
+                li.innerHTML = `${step.description} - ${step.state}`;
+                document.getElementById('projectSteps').appendChild(li);
+            }
+            for (const component of projectComponents) {
+                const li = document.createElement('li');
+                li.innerHTML = `${component.name} - ${component.description}`;
+                document.getElementById('projectComponents').appendChild(li);
+            }
+            for (const event of projectEvents) {
+                if (event.EventType != "update_code") {
+                const li = document.createElement('li');
+                if (event.EventType == "create_step") {
+                    li.innerHTML = `Step ${event.Number+1} created: ${event.Description}`;
+                } else if (event.EventType == "update_step") {
+                    li.innerHTML = `Step ${event.Number+1} updated: ${event.Description}`;
+                } else if (event.EventType == "delete_step") {
+                    li.innerHTML = `Step ${event.Number+1} deleted`;
+                } else if (event.EventType == "start_step") {
+                    li.innerHTML = `Step ${event.Number+1} started`;
+                } else if (event.EventType == "complete_step") {
+                    li.innerHTML = `Step ${event.Number+1} completed`;
+                } else if (event.EventType == "create_component") {
+                    li.innerHTML = `Component ${event.Name} created`;
+                } else if (event.EventType == "update_component") {
+                    li.innerHTML = `Component ${event.Name} updated: ${event.Description}`;
+                } else if (event.EventType == "delete_component") {
+                    li.innerHTML = `Component ${event.Name} deleted`;
+                }else if (event.EventType == "update_description") {
+                    li.innerHTML = `Component ${event.Name} updated description: ${event.Description}`;
+                }
+                
+                li.innerHTML += ` - ${event.EventTime}`;
+                document.getElementById('projectEvents').appendChild(li);
+                }
+            }
+        });
+        function uploadZip() {
+            var f = document.getElementById('zipfile').files[0];
+            var stepNum = document.getElementById('stepNum').value;
+            if (stepNum < 0 || stepNum >= projectSteps.length+1) {
+                alert("Invalid step number");
+                return;
+            }
+            if (!f) return;
+            var fd = new FormData();
+            fd.append('zipfile', f);
+            fd.append('steps', projectSteps);
+            fd.append('number', stepNum);
+            fd.append('projectId', projectId);
+            fetch('/review', {
+                method: 'POST',
+                headers: { 'Idempotency-Key': idemKey() },
+                body: fd
+            })
+            .then(response => response.json())
+            .then(data => {
+                window.location.reload();
+            });
+        };
+
+        fetch('/getProductivity?projectId=' + projectId)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById('productivityList').innerHTML = '<li>' + data.error + '</li>';
+                    return;
+                }
+                const byDay = data.by_day || [];
+                const labels = byDay.map(d => d.date);
+                const counts = byDay.map(d => d.count);
+
+                const ctx = document.getElementById('productivityChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Events',
+                            data: counts,
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                            fill: true,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                title: { display: true, text: 'Date' }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                title: { display: true, text: 'Events' },
+                                ticks: { stepSize: 1 }
+                            }
+                        }
+                    }
+                });
+
+                const listEl = document.getElementById('productivityList');
+                for (const day of byDay) {
+                    const li = document.createElement('li');
+                    li.innerHTML = `${day.date} — ${day.count} event${day.count !== 1 ? 's' : ''}`;
+                    listEl.appendChild(li);
+                }
+            })
+            .catch(err => {
+                document.body.appendChild(document.createTextNode('Failed to load productivity data.'));
+                console.error(err);
+            });
+    </script>
+</body>
+</html>

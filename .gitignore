@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Firebase service account key (keep out of repo)
+Templates/edtech-9ab6f-firebase-adminsdk-fbsvc-001d48abe2.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# IDE / OS
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Build / output
+*.pdf
+dist/
+build/
+*.egg-info/
+.eggs/

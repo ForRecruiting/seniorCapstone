@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <p><a href="/home">Home</a></p>
+        <p><a href="/allprojects">All Projects</a></p>
+        <p><a href="/projectMaker">Make Project</a></p>
+        <p><a href="/logout">Log out</a></p>
+        <p><a href="/productivity">Productivity</a></p>
+    </nav>
+    <h1>Home</h1>
+    
+    <select id="field">
+        <option value="select">Select a field</option>
+        <option value="frontend">Frontend</option>
+        <option value="Backend">Backend</option>
+        <option value="fullstack">Fullstack</option>
+        <option value="Programming">Programming</option>
+    </select>
+    <button onclick="getMap()">Get Roadmap</button>
+    <script>
+        function getMap() {
+            field = document.getElementById('field').value;
+            if (field === "Select a field") {
+                alert('Please select a field');
+                return;
+            }
+            localStorage.setItem('field', field);
+            window.location.href = '/dynamic';
+        }
+    </script>
+</body>
+</html>

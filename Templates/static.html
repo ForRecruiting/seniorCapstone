@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h2 id="field-name">Software Development</h2>
+        <h3>Foudations</h3>
+        <details>
+            <summary>Web Programming</summary>
+            <form class="roadmap-form">
+                <label><input type="radio" id="beginner" name="level-web-programming" value="Please create the specifications for a simple multi-page web website using HTML, CSS, and functional Javascript. The website should have a navbar for the multiple pages, some sort of list or grid of items, and the Javascript should in some way manipulate the DOM to show the content of the page."> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-web-programming" value="Please create the specifications for a midlevel multi-page web website using HTML, CSS, and Javascript. That calls on on a basic JSON based API endpoint to fetch data and display it on the page. make sure to provide the endpoint and documentation link for the endpoint. There should not be too much manipulation of the data pulled from the API. at most sorting or searching."> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-web-programming" value="Please create the specifications for a advanced multi-page web website using HTML, CSS, Javascript and an API endpoint. feel free to use and API that requests or returns more complex forms of data such as files or videos. Or feel free to use a us json but give them higher level modifcation tasks and or presentation logic. Also make sure they use Github and Github"> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            
+            <p>Skills: 
+                <ul>
+                    <li>html</li>
+                    <li>css</li>
+                    <li>Javascript</li>
+                    <li>API</li>
+                    <li>Version Control</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=BAx2GaMW2qA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=BAx2GaMW2qA</a></li>
+                    <li><a href="https://www.canva.com/design/DAGzuutmFAg/7KJHsqZqjsiUVeRQTC1GRg/edit?utm_content=DAGzuutmFAg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">https://www.canva.com/design/DAGzuutmFAg/7KJHsqZqjsiUVeRQTC1GRg/edit?utm_content=DAGzuutmFAg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton</a></li>
+                </ul>
+            </p>  
+        </details>
+        <details>
+            <summary>Database</summary>
+            <form class="roadmap-form">
+                <label><input type="radio" id="beginner" name="level-database" value="Please create the specifications for a medium scale python project that requires the user to simulate an object or relational database in technology-agnostic code using a list of 1 or more objects. "> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-database" value="Please create the specifications for a medium scale SQL project that uses 3 or more tables where the programmer creates the sql schema, sets the keys, creates basic insert and update functions as well as 2 or 3 application case functions using set procedure. This project should be connected to an actual database either mySQL or PostgreSQL."> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-database" value="Please create the specifications for a python project that integrates a live database into a python program by leveraging python libraries such as SQLAlchemy, firebase admin, or others. The python program will be responsible for application case function that get sent outputted to the terminal."> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills: 
+                <ul>
+                    <li>Relational</li>
+                    <li>Objective</li>
+                    <li>Document</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer">https://firebase.google.com/</a></li>
+                    <li><a href="https://www.mongodb.com/lp/cloud/atlas/try3?utm_source=bing&utm_campaign=search_bs-pmax_pl_evergreen_atlas_general_prosp_gic-null_ww-multi_ps-all_dv-all_eng_lead&utm_term=www.mongodb.com&utm_medium=cpc_paid_search&utm_ad=b&utm_ad_campaign_id=663563529&adgroup=1312819582020080&cq_cmp=663563529&msclkid=81e4f055e5e71fbc123699270a951a4b" target="_blank" rel="noopener noreferrer">https://www.mongodb.com/lp/cloud/atlas/try3?utm_source=bing&utm_campaign=search_bs-pmax_pl_evergreen_atlas_general_prosp_gic-null_ww-multi_ps-all_dv-all_eng_lead&utm_term=www.mongodb.com&utm_medium=cpc_paid_search&utm_ad=b&utm_ad_campaign_id=663563529&adgroup=1312819582020080&cq_cmp=663563529&msclkid=81e4f055e5e71fbc123699270a951a4b</a></li>
+                </ul>
+            </p>
+        </details>
+        
+        
+        <h3>Production Skills</h3>
+        <details>
+            <summary>Flask/FastAPI</summary>
+            <form class="roadmap-form">   
+                <label><input type="radio" id="beginner" name="level-flask-fastapi" value="Please create the specifications for a python flask/fastAPI project where the developer simulates an app that uses a database with python objects and dictionaries. Puts an instance of a dictionary that class or classes in the flask program as a global variable. Then sends the information to an html, CSS, Javascript frontend."> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-flask-fastapi" value="Please create the specifications for a python flask/fastAPI project where someone actually connects a database (relational or objective) to a python file using python database libraries like SQLAlchemy or firebase admin then send the data pulled from the database to the frontend. if the database is SQL the  developer is responsible for making their own basic login and sign-up functions"> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-flask-fastapi" value="Please create project specifications for a flask/fastAPI project where the backend developer works with a frontend developers using React or some other frontend framework. To facilitate collaboration they will use GitHub. This project should utilize a document database and a relational database ensuring they should be sending over diverse kinds of data  including blob storage (txt files, zip files, videos, photos etc) and login/signup data."> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills: 
+                <ul>
+                    <li>templates</li>
+                    <li>app routes</li>
+                    <li>CORS</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=5aYpkLfkgRE" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5aYpkLfkgRE</a></li>
+                    <li><a href="https://www.canva.com/design/DAG9YiH47As/lse_bzvMyszOa9OQgXPR0A/edit?utm_content=DAG9YiH47As&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">https://www.canva.com/design/DAG9YiH47As/lse_bzvMyszOa9OQgXPR0A/edit?utm_content=DAG9YiH47As&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton</a></li>
+                </ul>
+            </p>
+        </details>
+        <details>
+            <summary>Specialty</summary>
+            <form class="roadmap-form">
+                <label><input type="radio" id="beginner" name="level-specialty" value="Please create the specificiations for a multi page HTML, CSS, website that throughly explains the theme in question. "> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-specialty" value="For the theme in question create specificiations for a project that utilizes only the tools mostly commonly seen in the specialty for example. A project in pure collab for AI or a project in R Studios for data science. This project should be beginner to medium level."> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-specialty" value="Create a project that integrates the tools and information and tools from the themed in question into a flask + (HTML or React) project. This should be a project that would be realistically expected from them if they were a junior level dev in this field. "> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills: 
+                <ul>
+                    <li>Network</li>
+                    <li>Data Science</li>
+                    <li>AI/ML</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://www.canva.com/design/DAG1FWs_ZNU/q2Abj_NSy0u4NE_1U-XvJg/edit?utm_content=DAG1FWs_ZNU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">https://www.canva.com/design/DAG1FWs_ZNU/q2Abj_NSy0u4NE_1U-XvJg/edit?utm_content=DAG1FWs_ZNU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=keeqnciDVOo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=keeqnciDVOo</a></li>
+                </ul>
+            </p>
+        </details>
+        <details>
+            <summary>Cloud Computing</summary>
+            <form class="roadmap-form">   
+                <label><input type="radio" id="beginner" name="level-cloud-computing" value="Please create the specifications for a flask/fastAPI project that utilizes 1-2 cloud resources in any one of the 4 major cloud platforms (AWS, Azure, Google Cloud, or Oracle). "> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-cloud-computing" value="Please create the specifications for a flask/fastAPI project that utilizes 3-5 cloud resources in the form of some data pipeline from any 1 of the major cloud platform (Oracle, AWS, Azure, or Google Cloud). Preferably the services have good initial chemistry such as Azure blob storage, azure data explorer and Power BI"> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-cloud-computing" value="Please create the specifications for a a flask/fastAPI project that is distribute cloud cloud platform for the following theme."> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills: 
+                <ul>
+                    <li>Cloud Services</li>
+                    <li>Cloud Platform</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://www.linkedin.com/learning/microsoft-azure-fundamentals-az-900-cert-prep-by-microsoft-press/module-introduction-cloud-concepts?resume=false&u=51852513" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/learning/microsoft-azure-fundamentals-az-900-cert-prep-by-microsoft-press/module-introduction-cloud-concepts?resume=false&u=51852513</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=N0SYCyS2xZA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=N0SYCyS2xZA</a></li>
+                </ul>
+            </p>
+        </details>
+        <h3>System Level</h3>
+        <details>
+            <summary>Application Patterns</summary>
+            <form class="roadmap-form">
+                <label><input type="radio" id="beginner" name="level-application-patterns" value="Your goal is to make an assignment that test their understanding of different application patterns. To start the summary will be project summary for a project itself. Then in the components section instruct them to write detailed preemptive documentation describing the guidelines encapsulated in the application pattern they want to use. For example if you go with a project that leans towards the onion architecture then should be explains the domain model, services, application layer and infrastructure/presentation layer.  Then in the steps section instruct them to write technology agnostic code that reflects the rules they enforced in their documentation."> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-application-patterns" value="Create project specifications for a project that uses one of the following basic application patterns. (Layered approach, modular monolith, Onion architecture). The project should be modeled in away where the suggested approach provides a significant advantage to other methods"> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-application-patterns" value="Create project specifications for a project that uses one of the following more advanced application patterns. (CQRS X Event Sourcing, ports and adapters, microkernel). The project should be modeled in away where the suggested approach provides a significant advantage to other methods"> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills: 
+                <ul>
+                    <li>Onion</li>
+                    <li>CQRS & Event Sourcing</li>
+                    <li>Moduar Monolith</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://quizlet.com/1128221628/application-patterns-flash-cards/?i=30xen6&x=1jqt" target="_blank" rel="noopener noreferrer">https://quizlet.com/1128221628/application-patterns-flash-cards/?i=30xen6&x=1jqt</a></li>
+                    <li><a href="https://www.linkedin.com/learning/software-architecture-patterns-for-developers-25635719/layered?resume=false&u=51852513" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/learning/software-architecture-patterns-for-developers-25635719/layered?resume=false&u=51852513</a></li>
+                </ul>
+            </p>
+        </details>
+        <details>
+            <summary>System Pattern</summary>
+            <form class="roadmap-form">
+                <label><input type="radio" id="beginner" name="level-system-pattern" value="Your goal is to make an assignment that test their understanding of different system patterns. To start the summary will be project summary for a project itself. Then in the components section instruct them to write detailed preemptive documentation describing which system pattern they would use and why.  Then in the steps section instruct explain which technologies they want to use for the assignment and why."> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-system-pattern" value="Create project specifications for a project that uses one of the following basic system patterns. (Monolith, N-tier, service oriented, distributed system). The project should be modeled in away where the suggested approach provides a significant advantage to other methods"> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-system-pattern" value="Create project specifications for a project that uses one of the following more advanced system patterns. (Serverless, microservices, peer to peer). The project should be modeled in away where the suggested approach provides a significant advantage to other methods"> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills: 
+                <ul>
+                    <li>Service Oritented</li>
+                    <li>N-Tier</li>
+                </ul>
+            </p>
+            <p>Resources: 
+                <ul>
+                    <li><a href="http://linkedin.com/learning/software-architecture-patterns-for-developers-25635719/monolith?resume=false&u=51852513" target="_blank" rel="noopener noreferrer">http://linkedin.com/learning/software-architecture-patterns-for-developers-25635719/monolith?resume=false&u=51852513</a></li>
+                    <li><a href="https://quizlet.com/1128164541/system-patterns-flash-cards/?i=30xen6&x=1jqt" target="_blank" rel="noopener noreferrer">https://quizlet.com/1128164541/system-patterns-flash-cards/?i=30xen6&x=1jqt</a></li>
+                </ul>
+            </p>
+        </details>
+        <details>
+            <summary>Deployment</summary>
+            <form class="roadmap-form">
+                <label><input type="radio" id="beginner" name="level-deployment" value="Go through an existing project you have and implement reliability patterns and unit testing. then deploy the app using docker and some container platform"> Beginner</label>
+                <label><input type="radio" id="intermediate" name="level-deployment" value="Go through an existing project you have and implement reliability patterns and unit testing. then deploy the app using docker and some container platform"> Intermediate</label>
+                <label><input type="radio" id="advanced" name="level-deployment" value="Go through an existing project you have and implement reliability patterns and unit testing. then deploy the app using docker and some container platform"> Advanced</label><br>
+                <label>Topic <input type="text" class="topic-input"></label>
+                <button type="submit">Submit</button>
+            </form>
+            <p>Skills:</p>
+            <ul>
+                <li>Reliability Pattern</li>
+                <li>Docker</li>
+                <li>Containers/Kubernetes</li>
+            </ul>
+            <p>Resources: 
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=R2FT5edyKOg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=R2FT5edyKOg</a></li>
+                    <li><a href="https://quizlet.com/1129578361/reliability-patterns-flash-cards/?i=30xen6&x=1jqt" target="_blank" rel="noopener noreferrer">https://quizlet.com/1129578361/reliability-patterns-flash-cards/?i=30xen6&x=1jqt</a></li>
+                </ul>
+            </p>
+        </details>
+    </div>
+    <script>
+            document.addEventListener('submit', function(event) {
+                if (!event.target.matches('.roadmap-form')) return;
+                event.preventDefault();
+                const form = event.target;
+                const topicInput = form.querySelector('.topic-input');
+                const usersubject = topicInput.id;
+                const topic = topicInput ? topicInput.value.trim() : '';
+                const selected = form.querySelector('input[type="radio"]:checked');
+                if (!selected) {
+                    console.warn('No level selected');
+                    return;
+                }
+                const userprompt = `${selected.value}. The theme of the project is ${topic}. `;
+                const field = document.getElementById('field-name').textContent;
+                fullPrompts = {
+                    prompt: userprompt,
+                    subject: usersubject,
+                    fieldName: field,
+                }
+                console.log(fullPrompts);
+            });
+    </script>
+</body>
+</html>

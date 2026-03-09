@@ -1,0 +1,562 @@
+{
+  "by_day": [
+    {
+      "date": "2026-02-26",
+      "count": 8,
+      "events": [
+        {
+          "EventId": 28,
+          "ProjectId": 8,
+          "EventType": "create_step",
+          "Number": 0,
+          "Description": "1. Define all objects including item, database and client plus their basic crud function that maps and create the driver file with a main and 2 functions for error checking.",
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 29,
+          "ProjectId": 8,
+          "EventType": "create_step",
+          "Number": 1,
+          "Description": "2. Fill out the database functions printing out to a file plus insertion function and actually create the item struct and error checking functions. Also initialize the client class in the main",
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 30,
+          "ProjectId": 8,
+          "EventType": "create_step",
+          "Number": 2,
+          "Description": "3. Fill out the client class with its crud functions plus the rest of the actual menu logic",
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 30,
+          "ProjectId": 8,
+          "EventType": "create_component",
+          "Name": "menu logic",
+          "Description": null,
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 31,
+          "ProjectId": 8,
+          "EventType": "create_component",
+          "Name": "error checking",
+          "Description": null,
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 32,
+          "ProjectId": 8,
+          "EventType": "create_component",
+          "Name": "Item",
+          "Description": null,
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 33,
+          "ProjectId": 8,
+          "EventType": "create_component",
+          "Name": "Database",
+          "Description": null,
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 34,
+          "ProjectId": 8,
+          "EventType": "create_component",
+          "Name": "Client",
+          "Description": null,
+          "EventTime": "2026-02-26T22:23:05",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "count": 11,
+      "events": [
+        {
+          "EventId": 83,
+          "ProjectId": 8,
+          "EventType": "complete_step",
+          "Number": 0,
+          "Description": "",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 309,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "menu logic",
+          "Description": "The current code simply provides a compilable C++ entry point with an empty `main()` function returning 0, laying the groundwork for the grocery app\u2019s ultimate design of a store item database, a client class for dynamic receipt updates, and a file interface. This version supplants the previous \u201cNot started\u201d placeholder by introducing a minimal stub, marking the shift from an uninitialized project to a buildable foundation.",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 310,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "menu logic",
+          "Description": "int main(){return 0;}",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 311,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "error checking",
+          "Description": "Currently, the code adds two utility functions\u2014`bool isNumber(string str)` and `bool isChoice(string str)`\u2014to validate numeric quantities and menu selections as part of a C++ grocery app that manages a store item database, tracks each client\u2019s running total dynamically, and ultimately writes receipts via a file interface. Previously, the project was only a conceptual outline with no concrete input\u2010validation logic, but this update introduces those core routines to strengthen user input handling before layering on the database and file I/O features.",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 312,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "error checking",
+          "Description": "bool isNumber(string str);bool isChoice(string str);",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 313,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "Item",
+          "Description": "The current code is laying the foundation for our C++ grocery app by defining a basic `struct item {}` as part of the project that will include a store item database class, a client class dynamically tracking each customer's total receipt, and a file interface. This update introduces the initial data structure scaffold that wasn\u2019t present before, marking the first step toward organizing the item and customer data flows.",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 314,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "Item",
+          "Description": "struct item{}",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 315,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "Database",
+          "Description": "The current `database` class encapsulates a `map<string,item>` inventory and provides protected methods to check for item existence, retrieve item prices and quantities, output the store\u2019s data via file I/O, and a public `sendOrders()` function\u2014serving as the core of our C++ grocery\u2011store app with dynamic, file\u2011based customer receipts. Compared to the previous ad\u2011hoc implementation, this revision refactors inventory management into a fully encapsulated class with a protected constructor for initialization, a virtual `isin` lookup for extensibility, and dedicated display and order\u2011sending methods for cleaner design and maintainability.",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 316,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "Database",
+          "Description": "class database{private:map<string,item> inventory;protected:database(string s);virtual bool isin(string n);double getItem(string n,int q);void display(ofstream& output);public:void sendOrders();}",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 317,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "Client",
+          "Description": "This version defines a\u202fclient\u202fclass that inherits from\u202fdatabase, loads an inventory file, and maintains a per\u2010customer map of items (with methods to add, remove, check stock, and display) so receipts can be updated dynamically. Previously this functionality existed only as a not\u2011started outline, but now the client class actually pulls in the inventory via inheritance, stores customer data in\u202fuserList\u202fand\u202ffname, and implements the core operations that were once just planned.",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 318,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "Client",
+          "Description": "class client: public database{private:string fname;map<string,item> userList;public:client(string inventoryFile, string f) : database(inventoryFile){fname = f;}void addItem(string n, int q);void remove(string n);bool inStock(string n);bool isin(string n) override;void display();}",
+          "EventTime": "2026-02-27T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-28",
+      "count": 14,
+      "events": [
+        {
+          "EventId": 84,
+          "ProjectId": 8,
+          "EventType": "complete_step",
+          "Number": 1,
+          "Description": "",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 85,
+          "ProjectId": 8,
+          "EventType": "complete_step",
+          "Number": 2,
+          "Description": "",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 319,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "menu logic",
+          "Description": "The current code initializes a client object tied to inventory and receipt files, sets up several variables for interacting with the inventory (such as item name, quantity, and choice), displays the inventory, and is intended to manage a grocery app where each customer\u2019s receipt and total price update dynamically via a file interface. Compared to the previous minimal main function, this version now instantiates core classes, prepares input variables, and begins the process of interacting with the inventory, marking a shift from an empty stub to a functional starting point.",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 320,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "menu logic",
+          "Description": "int main(){client r(\"inventory.txt\",\"receipt.txt\");string str = \"p\";int meep;string name;string q;int qty;r.display();string choice;}",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 321,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "error checking",
+          "Description": "The current code defines helper functions where `isNumber` checks that every character in a string is a digit and `isChoice` ensures the string is a single character either '1' or '2', supporting the grocery app\u2019s need to validate numeric inputs and menu selections for client interactions with the database. This version adds concrete logic to the earlier declarations by implementing the validation routines directly rather than leaving them as mere signatures.",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 322,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "error checking",
+          "Description": "bool isNumber(string str){for(int i = 0;i < str.length();i++){if(str[i] < '0' || str[i] > '9'){return false;}}return true;}bool isChoice(string str){return str.length() == 1 && (str[0] == '1' || str[0] == '2');}",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 323,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "Item",
+          "Description": "The current code establishes a C++ grocery app framework where a store item database class and a client class interact to pull food items and dynamically maintain each customer\u2019s total price, leveraging a file interface to manage data. Previously the item structure was empty, but now it explicitly contains a name, quantity, and price so that the app can track meaningful information about each product.",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 324,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "Item",
+          "Description": "struct item{string name;int qty;double price;}",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 325,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "Database",
+          "Description": "The current code defines a C++ grocery app database class that loads inventory from a file, manages item availability and pricing, dynamically updates stock when clients pull food, displays the inventory, and records out-of-stock items for each customer receipt via a file interface. Compared to the previous skeletal declaration, the implementation now fully initializes inventory from disk, tracks quantity and price, allows item lookups with stock validation, formats output, and writes out-of-stock reports, turning abstract prototypes into working behavior.",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 326,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "Database",
+          "Description": "class database{private:map<string,item> inventory;protected:database(string s){ifstream input(s);item newItem;while(input>>newItem.name>>newItem.price){inventory[newItem.name] = newItem;inventory[newItem.name].qty = 50;}}virtual bool isin(string n){return inventory.find(n) != inventory.end();}double getItem(string n,int q){if(inventory.find(n) != inventory.end() && inventory[n].qty >= q){inventory[n].qty-=q;return inventory[n].price;}return -1.0;}void display(ofstream& output){output<<\"Inventory: \"<<endl;for(const auto& i : inventory){output<<left<<setw(10)<<i.second.name<<\"$\"<<i.second.price<<endl;}output<<endl;}public:void sendOrders(){ofstream output(\"Factory.txt\");output<<\"Out of stock: \"<<endl;for(const auto& i : inventory){if(i.second.qty <= 0){output<<i.second.name<<endl;}}}}",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 327,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "menu logic",
+          "Description": "The current C++ code now runs an interactive grocery store client session where the user can repeatedly choose to add items by name and quantity or remove items, with validation against the inventory, dynamic receipt updates, and a file-driven interface for inventory and receipts. Compared to the old version, the new code introduces a user loop with choice handling, input validation, and item addition/removal logic, turning a static display into a working menu-driven checkout experience.",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 328,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "menu logic",
+          "Description": "int main(){client r(\"inventory.txt\",\"receipt.txt\");string str = \"p\";int meep;string name;string q;int qty;r.display();string choice;while(str != \"q\"){string choice;cout<<\"Press 1 to add an item, press 2 to remove an item: \";getline(cin,choice);while(!isChoice(choice)){cout<<\"Press 1 to add an item, press 2 to remove an item: \";getline(cin,choice);}meep = stoi(choice);switch(meep){case 1:cout<<\"Please type the name then quantity of the Item you want to by: \";cin>>name>>q;cin.ignore();while(!r.inStock(name) || !isNumber(q)){cout<<\"Invalid Item\"<<endl<<\"Please type the name then quantity of the Item you want to by: \";cin>>name>>q;cin.ignore();}qty = stoi(q);r.addItem(name,qty);break;case 2:cout<<\"Please type the name of the item you want to remove: \";getline(cin,name);while(!r.isin(name)){cout<<\"Invalid Item\"<<endl<<\"Please type the name of the item you want to remove: \";getline(cin,name);}r.remove(name);break;}r.sendOrders();r.display();cout<<\"Press q to quit press anything else to continue: \";getline(cin,str);}}",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 329,
+          "ProjectId": 8,
+          "EventType": "update_description",
+          "Name": "Client",
+          "Description": "The current code implements a C++ client class inheriting from a database to allow customers to add or remove grocery items, check inventory, and dynamically generate a receipt file with itemized prices and totals. Unlike the previous version, this update fills in the client methods with logic for managing the cart, interfacing with the database, and writing detailed receipt output rather than only declaring the member functions.",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 330,
+          "ProjectId": 8,
+          "EventType": "update_code",
+          "Name": "Client",
+          "Description": "class client: public database{private:string fname;map<string,item> userList;public:client(string inventoryFile, string f) : database(inventoryFile){fname = f;}void addItem(string n, int q){double p = getItem(n,q);if(p == -1.0){cout<<\"Not enough for that quantity\"<<endl;}else if(userList.find(n) != userList.end()){userList[n].qty+=q;}else{userList[n].name = n;userList[n].price = p;userList[n].qty = q;}}void remove(string n){userList.erase(n);}bool inStock(string n){return database::isin(n);}bool isin(string n) override {return userList.find(n) != userList.end();}void display(){ofstream output(fname);database::display(output);double total = 0.0;output<<\"My Reciept: \"<<endl;for(const auto& i : userList){output << left << setw(10) << i.second.name<< \"$\" << fixed << setprecision(2) << i.second.price<< right << setw(5) << i.second.qty << endl;total+=(i.second.price*double(i.second.qty));}output<<left<<setw(10)<<\"Total: \"<<fixed << setprecision(2)<<\"$\"<<total<<endl;output.close();}}",
+          "EventTime": "2026-02-28T21:32:37",
+          "projectId": 8,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-01",
+      "count": 8,
+      "events": [
+        {
+          "EventId": 77,
+          "ProjectId": 9,
+          "EventType": "create_step",
+          "Number": 0,
+          "Description": "Create the board class with all the functions filled out including clear board print board and all winning/draw functionality ",
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 78,
+          "ProjectId": 9,
+          "EventType": "create_step",
+          "Number": 1,
+          "Description": "Create the player class with all reverent user data as well as setters and getters",
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 79,
+          "ProjectId": 9,
+          "EventType": "create_step",
+          "Number": 2,
+          "Description": "Create the game logic plus the ascii error checking to integrate the 2 larger classes",
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 297,
+          "ProjectId": 9,
+          "EventType": "create_component",
+          "Name": "Player Object",
+          "Description": null,
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 298,
+          "ProjectId": 9,
+          "EventType": "create_component",
+          "Name": "Board Object",
+          "Description": null,
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 299,
+          "ProjectId": 9,
+          "EventType": "create_component",
+          "Name": "Menu Logic",
+          "Description": null,
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 300,
+          "ProjectId": 9,
+          "EventType": "create_component",
+          "Name": "ASCII Error Checking",
+          "Description": null,
+          "EventTime": "2026-03-01T05:01:54",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 80,
+          "ProjectId": 9,
+          "EventType": "complete_step",
+          "Number": 0,
+          "Description": "",
+          "EventTime": "2026-03-01T21:32:37",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-02",
+      "count": 3,
+      "events": [
+        {
+          "EventId": 301,
+          "ProjectId": 9,
+          "EventType": "update_description",
+          "Name": "Board Object",
+          "Description": "The current code defines a Board class that maintains a 2D grid, renders it with coordinates, places pieces, checks for wins in all directions, capitalizes winning streaks, and detects draws, which provides the basic gameboard functionality. Previously there was no implementation, so this new code represents the first complete realization of the board logic for the project.",
+          "EventTime": "2026-03-02T05:11:07",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 302,
+          "ProjectId": 9,
+          "EventType": "update_code",
+          "Name": "Board Object",
+          "Description": "class Board{private:friend class player;char board[12][16];int rows;int col;public:bool fullEquals(const char& a, const char& b){return tolower(a) == tolower(b);}int cti(char i){i = tolower(i);return i - '0';}void clearBoard(){for(int i = 0;i < rows;i++){for(int t = 0;t < col;t++){board[i][t] = ' ';}}}Board(int r, int c){rows = r;col = c;clearBoard();}void printBoard(){string line;string nums;cout<<\"    \";for(int i = 0;i < col;i++){line = line + \" ---\"; //makes the horizontalif(i > 8){//accounts for the spacing of the 2 digit numberscout<<i+1<<\"  \";}else{cout<<i+1<<\"   \"; //prints out the numbers}}cout<<endl;for(int i = 0;i < rows;i++){cout<<\"  \"<<line<<endl;//prints the horizontal line before the the verticle barschar f = 'A'+i;cout<<f<<\" \"; //prints the letter before the vertical barsfor(int t = 0;t < col;t++){cout<<\"| \"<<board[i][t]<<\" \"; //prrints the content of the board w/ vert bars}cout<<\"| \"<<f<<endl; //prints final vertical bar plus letter on the other side}cout<<\"  \"<<line<<endl<<\"    \";//prints final linefor(int i = 0;i < col;i++){//prints final rown of numbersif(i > 8){cout<<i+1<<\"  \";}else{cout<<i+1<<\"   \";}}cout<<endl;}void putPiece(char lol, string input){input[0] = toupper(input[0]);int r = input[0]-'A';int c = input[1]-'1';board[r][c] = lol;}bool win(){for(int i = 0;i < rows;i++){for(int t = 0;t < col;t++){if(board[i][t] != ' '){if(board[i][t] == board[i][t+1] && board[i][t] == board[i][t+2]) {return true;}if(board[i][t] == board[i+1][t] && board[i][t] == board[i+2][t]) {return true;}if(board[i][t] == board[i+1][t+1] && board[i][t] == board[i+2][t+2]) {return true;}if(i > 1){if(board[i][t] == board[i-1][t+1] && board[i][t] == board[i-2][t+2]){return true;}}}}}return false;}void cap(){for(int i = 0;i < rows;i++){for(int t = 0;t < col;t++){if(board[i][t] != ' '){if(fullEquals(board[i][t],board[i][t+1]) && fullEquals(board[i][t],board[i][t+2])) {board[i][t]=toupper(board[i][t]);board[i][t+1]=toupper(board[i][t+1]);board[i][t+2]=toupper(board[i][t+2]);}if(fullEquals(board[i][t],board[i+1][t]) && fullEquals(board[i][t],board[i+2][t])) {board[i][t]=toupper(board[i][t]);board[i+1][t]=toupper(board[i+1][t]);board[i+2][t]=toupper(board[i+2][t]);}if(fullEquals(board[i][t],board[i+1][t+1]) && fullEquals(board[i][t],board[i+2][t+2])){board[i][t]=toupper(board[i][t]);board[i+1][t+1]=toupper(board[i+1][t+1]);board[i+2][t+2]=toupper(board[i+2][t+2]);}if(i > 1){if(board[i][t] == board[i-1][t+1] && board[i][t] == board[i-2][t+2]){board[i][t]=toupper(board[i][t]);board[i-1][t+1]=toupper(board[i-1][t+1]);board[i-2][t+2]=toupper(board[i-2][t+2]);}}}}}}bool draw(){for(int i = 0;i < rows;i++){for(int t = 0;t < col;t++){if(board[i][t] == ' '){return false;}}}return true;}}",
+          "EventTime": "2026-03-02T05:11:08",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 81,
+          "ProjectId": 9,
+          "EventType": "complete_step",
+          "Number": 1,
+          "Description": "",
+          "EventTime": "2026-03-02T21:32:37",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-03",
+      "count": 3,
+      "events": [
+        {
+          "EventId": 303,
+          "ProjectId": 9,
+          "EventType": "update_description",
+          "Name": "Player Object",
+          "Description": "The provided code now defines a C++ player class that stores first and last names, assigns a piece character, and tracks wins, draws, and losses to support the project\u2019s broader goal of dynamically updating each customer\u2019s receipt history. Compared to the earlier nothing-started state, this version actually implements input gathering, validation, and result-tracking methods to begin managing those player/customer metrics.",
+          "EventTime": "2026-03-03T05:12:11",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 304,
+          "ProjectId": 9,
+          "EventType": "update_code",
+          "Name": "Player Object",
+          "Description": "class player{private:string fName;string lName;char piece;int wins;int draw;int loss;public:player(){fName = \"\";lName = \"\";piece = ' ';wins = 0;loss = 0;draw = 0;}void setPieces(int x){piece = 'a' + x;}char getPiece(){return piece;}void setNames(int x){cout<<\"Please Enter Player \"<<x+1<<\"'s Full Name: \";cin>>fName>>lName;while(lName.empty()){cout<<\"Please put both your full and last name sperated by a space: \";cin>>fName>>lName;}}string firstName(){return fName;}string fullName(){return fName +\" \"+lName;}void addWin(){wins++;}void addDraw(){draw++;}void addLoss(){loss++;}void getResults(){cout<<\"| \"<<wins<<\" | \"<<loss<<\" | \"<<draw<<\" |\";}}",
+          "EventTime": "2026-03-03T05:12:11",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 82,
+          "ProjectId": 9,
+          "EventType": "complete_step",
+          "Number": 2,
+          "Description": "",
+          "EventTime": "2026-03-03T21:32:37",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-04",
+      "count": 0,
+      "events": []
+    },
+    {
+      "date": "2026-03-05",
+      "count": 4,
+      "events": [
+        {
+          "EventId": 305,
+          "ProjectId": 9,
+          "EventType": "update_description",
+          "Name": "Menu Logic",
+          "Description": "The current code is a C++ command-line multi-player board game setup where the program validates board dimensions, manages players, handles moves until a win or draw, and displays results while offering a replay option. This represents a major divergence from the earlier grocery app concept described in the project summary, refocusing the implementation entirely on a game loop rather than dynamic customer receipt tracking from a store database.",
+          "EventTime": "2026-03-05T05:12:50",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 306,
+          "ProjectId": 9,
+          "EventType": "update_code",
+          "Name": "Menu Logic",
+          "Description": "int main(){int r;int c;cout<<\"How many rows do you want? \";cin>>r;while(r <= 2 || r > 12){cout<<\"Invalid number of rows. Please re-enter: \";cin>>r;}cout<<\"How many columns do you want? \";cin>>c;while(c <= 2 || c > 16){cout<<\"Invalid number of columns. Please re-enter: \";cin>>c;}Board b(r,c);player p[7];int num;cout<<\"How many players do you want: \";cin>>num;for(int i = 0;i < num;i++){p[i].setNames(i);p[i].setPieces(i);}int turn = 0;char game = 'a';string move;while(game != 'q'){while(!(b.win() || b.draw())){b.printBoard();do{cout<<p[turn%num].firstName()<<\" please enter a valid move \";cin>>move;}while((move.length() < 1 && move.length() > 4)|| !isNum(move[1],c) || !isAlph(move[0],r));b.putPiece(p[turn%num].getPiece(),move);turn++;}if(b.win()){b.printBoard();cout<<p[turn-1%num].firstName()<<\" has won\"<<endl;b.cap();b.printBoard();resultBoard(num,p,turn-1,false);}else{b.printBoard();cout<<\"It was a draw\"<<endl;resultBoard(num,p,turn,true);}b.clearBoard();cout<<\"Press q to quit: \";cin>>game;}}",
+          "EventTime": "2026-03-05T05:12:51",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 307,
+          "ProjectId": 9,
+          "EventType": "update_description",
+          "Name": "ASCII Error Checking",
+          "Description": "The current code defines helper functions that, in service of the grocery app\u2019s store database and client receipt tracking system, validate whether a character falls within the numeric or alphabetic bounds of available menu options so user input remains consistent as we dynamically update each customer\u2019s total price via the file interface. Compared to the previous unstarted version, we now have concrete character-range checks (for both digits and letters) in place to guard interactions with the database rather than leaving those behaviors undefined.",
+          "EventTime": "2026-03-05T05:12:51",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        },
+        {
+          "EventId": 308,
+          "ProjectId": 9,
+          "EventType": "update_code",
+          "Name": "ASCII Error Checking",
+          "Description": "bool isNum(char c,int x){c = toupper(c);char a = '1'+x-1;return c >= '1' && c <= a;}bool isAlph(char c,int x){c = toupper(c);char a = 'A'+x-1;return c >= 'A' && c <= a;}",
+          "EventTime": "2026-03-05T05:12:51",
+          "projectId": 9,
+          "projectTitle": "Grocery Store"
+        }
+      ]
+    }
+  ],
+  "total_events": 51
+}

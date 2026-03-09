@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission instructions</title>
+</head>
+<body>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+    </style>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/allprojects">All Projects</a>
+        <a href="/projectMaker">Make Project</a>
+        <a href="/logout">Log out</a>
+        <a href="/productivity">Productivity</a>
+    </nav>
+    <h1>How to format your zip for submission</h1>
+    <p>Your zip is scanned for <strong>component blocks</strong>. Each component must be wrapped in two comment lines so the system can track it. Component names must match the project's component names exactly (case-sensitive).</p>
+
+    <h2>Step 1: Supported files</h2>
+    <p>Only these file types are scanned: .py, .js, .ts, .jsx, .tsx, .html, .css, .cpp, .c, .h, .hpp, .java. Folders named node_modules, .git, __pycache__, dist, and build are skipped.</p>
+
+    <h2>Step 2: Mark each component with two comment lines</h2>
+    <p>In each source file:</p>
+    <ol>
+        <li>Add a <strong>comment line</strong> that contains <code>component start:</code> followed by the component name (e.g. <code>component start: ShoppingCart</code>). Use your language's comment character.</li>
+        <li>Put the code for that component on the following lines.</li>
+        <li>Add a <strong>comment line</strong> that contains <code>component end:</code> (e.g. <code>component end:</code>).</li>
+    </ol>
+    <p>Close every component before starting the next one or before the file ends. If you start a new component without closing the previous one, the submission will be rejected.</p>
+
+    <h2>Comment syntax by language</h2>
+    <ul>
+        <li><strong>Python (.py)</strong> — use <code>#</code></li>
+        <li><strong>JavaScript, TypeScript, Java, C, C++, CSS (.js, .ts, .jsx, .tsx, .java, .c, .cpp, .h, .hpp, .css)</strong> — use <code>//</code> or <code>/*</code></li>
+        <li><strong>HTML (.html)</strong> — use <code>&lt;!--</code></li>
+    </ul>
+
+    <h2>Examples</h2>
+    <p>JavaScript/TypeScript:</p>
+    <pre>// component start: ShoppingCart
+function ShoppingCart() {
+  return &lt;div&gt;...&lt;/div&gt;;
+}
+// component end:</pre>
+
+    <p>Python:</p>
+    <pre># component start: api_client
+def fetch_user():
+    ...
+# component end:</pre>
+
+    <p>HTML:</p>
+    <pre>&lt;!-- component start: Header --&gt;
+&lt;header&gt;...&lt;/header&gt;
+&lt;!-- component end: --&gt;</pre>
+
+    <h2>Common errors</h2>
+    <ul>
+        <li>Starting a component without closing the previous one — add a <code>component end:</code> line before the next <code>component start:</code>.</li>
+        <li>Forgetting to close the last component — add a <code>component end:</code> line before the end of the file.</li>
+        <li>Empty component name — put the name right after <code>component start:</code> (e.g. <code>// component start: MyComponent</code>).</li>
+        <li>Component name doesn't match the project — use the exact name from your project's component list.</li>
+    </ul>
+</body>
+</html>

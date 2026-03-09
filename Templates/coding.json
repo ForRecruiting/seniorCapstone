@@ -1,0 +1,55 @@
+{
+    "field": "Programming",
+    "modules": [
+      {
+        "name": "Foundations",
+        "subjects": [
+          {
+            "name": "Data",
+            "skills": ["Primitive data types","Arrays & Strings","Objects","References & Pointers","Files","Linked Lists"],
+            "resources": []
+          },
+          {
+            "name": "Logic",
+            "skills": ["Control Flow","Loops","I/O","Functions","Libraries (Standard, Math, Utility)","Recursion (Iteration Alternative, permutations)"],
+            "resources": []
+          }
+        ]
+      },
+      {
+        "name": "Intern Interview Prep",
+        "subjects": [
+          {
+            "name": "Basic Data Structures",
+            "skills": ["Stacks","Queues","Binary Trees (BST, Balanced Trees, Heaps)","Sets","Hashmaps"],
+            "resources": []
+          },
+          {
+            "name": "Basic Algorithms",
+            "skills": ["Complexity (Time & Space)","Sorting (Bubble, Insertion, Heap, Merge, Quick)","Searching (Binary, Linear BFS, & DFS)","2 Pointers & Sliding window"],
+            "resources": []
+          },
+          {
+            "name": "Problem Solving",
+            "skills": ["Problem Decomposition","Debugging","Edge Cases","Error Handling","Optimization","Testing (Unit, Integration, E2E)"],
+            "resources": []
+          }
+        ]
+      },
+      {
+        "name": "Competitive Coding",
+        "subjects": [
+          {
+            "name": "Advanced Data Structures",
+            "skills": ["Priority Queues","Tries","Union-Find","Graphs"],
+            "resources": []
+          },
+          {
+            "name": "Advanced Algorithms",
+            "skills": ["Greedy","Dynamic Programming","Recursion (Backtracking, Divide & Conquer, Semantic)"],
+            "resources": []
+          }
+        ]
+      }
+    ]
+  }

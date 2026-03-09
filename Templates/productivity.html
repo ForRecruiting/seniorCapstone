@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity metrics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+        body { font-family: system-ui, sans-serif; padding: 1rem; max-width: 900px; margin: 0 auto; }
+        .chart-container { position: relative; height: 280px; margin: 1.5rem 0; }
+        .metrics-section { margin: 1.5rem 0; }
+        .metrics-section h3 { margin: 0.5rem 0; font-size: 1rem; }
+        select { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <p><a href="/home">Home</a></p>
+        <p><a href="/allprojects">All Projects</a></p>
+        <p><a href="/projectMaker">Make Project</a></p>
+        <p><a href="/logout">Log out</a></p>
+        <p><a href="/productivity">Productivity</a></p>
+    </nav>
+    <h1>Activity metrics</h1>
+    
+    <label>Time window:
+        <select id="windowSelect">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="60">Last 60 days</option>
+        </select>
+    </label>
+
+    <p>Activity over time (events per day)</p>
+    <div class="chart-container">
+        <canvas id="lineChart"></canvas>
+    </div>
+    
+
+    <div class="metrics-section">
+        <h3>Time patterns (events by day of week)</h3>
+        <div class="chart-container">
+            <canvas id="weekdayChart"></canvas>
+        </div>
+    </div>
+
+    <div class="metrics-section">
+        <h3>Project balance</h3>
+        <div class="chart-container">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <div class="metrics-section">
+        <h3>Progress</h3>
+        <p id="streakText"></p>
+        <p id="switchingText"></p>
+        <p><strong>Steps completed per week</strong></p>
+        <ul id="stepsPerWeek"></ul>
+        <p><strong>Component updates per week</strong></p>
+        <ul id="compPerWeek"></ul>
+    </div>
+
+    <script>
+        let lineChartInst, weekdayChartInst, pieChartInst;
+
+        function destroyCharts() {
+            if (lineChartInst) lineChartInst.destroy();
+            if (weekdayChartInst) weekdayChartInst.destroy();
+            if (pieChartInst) pieChartInst.destroy();
+        }
+
+        function loadMetrics() {
+            const windowVal = document.getElementById('windowSelect').value;
+            const url = '/getProductivity?window=' + windowVal;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        document.body.insertAdjacentHTML('beforeend', '<p style="color:red">' + data.error + '</p>');
+                        return;
+                    }
+                    render(data);
+                })
+                .catch(err => {
+                    document.body.insertAdjacentHTML('beforeend', '<p style="color:red">Failed to load data.</p>');
+                    console.error(err);
+                });
+        }
+
+        function render(data) {
+            destroyCharts();
+            const byDay = data.by_day || [];
+            const labels = byDay.map(d => d.date);
+            const counts = byDay.map(d => d.count);
+
+            if (byDay.length > 0) {
+                lineChartInst = new Chart(document.getElementById('lineChart').getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{ label: 'Events', data: counts, borderColor: 'rgb(75, 192, 192)', backgroundColor: 'rgba(75, 192, 192, 0.1)', fill: true, tension: 0.2 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { title: { display: true, text: 'Date' } }, y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+                });
+            }
+
+            const byWeekday = data.events_by_weekday || [];
+            if (byWeekday.length > 0) {
+                weekdayChartInst = new Chart(document.getElementById('weekdayChart').getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: byWeekday.map(x => x.weekday),
+                        datasets: [{ label: 'Events', data: byWeekday.map(x => x.count), backgroundColor: 'rgba(153, 102, 255, 0.6)' }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { title: { display: true, text: 'Day of week' } }, y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+                });
+            }
+
+            const perProject = data.events_per_project || [];
+            if (perProject.length > 0) {
+                const colors = ['#4bc0c0', '#ff6384', '#ffce56', '#36a2eb', '#9966ff', '#c9cbcf'];
+                pieChartInst = new Chart(document.getElementById('pieChart').getContext('2d'), {
+                    type: 'pie',
+                    data: {
+                        labels: perProject.map(p => (p.projectTitle || 'Project ' + p.projectId)),
+                        datasets: [{ data: perProject.map(p => p.count), backgroundColor: perProject.map((_, i) => colors[i % colors.length]) }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+
+            document.getElementById('streakText').textContent = 'Longest streak (consecutive days with activity): ' + (data.longest_streak || 0);
+            document.getElementById('switchingText').textContent = 'Days with activity on more than one project: ' + (data.project_switching_days || 0);
+
+            const stepsUl = document.getElementById('stepsPerWeek');
+            stepsUl.innerHTML = '';
+            (data.steps_completed_per_week || []).forEach(function (x) {
+                const li = document.createElement('li');
+                li.textContent = x.week + ': ' + x.count;
+                stepsUl.appendChild(li);
+            });
+            if (stepsUl.children.length === 0) stepsUl.appendChild(document.createElement('li')).appendChild(document.createTextNode('None in this window.'));
+
+            const compUl = document.getElementById('compPerWeek');
+            compUl.innerHTML = '';
+            (data.component_updates_per_week || []).forEach(function (x) {
+                const li = document.createElement('li');
+                li.textContent = x.week + ': ' + x.count;
+                compUl.appendChild(li);
+            });
+            if (compUl.children.length === 0) compUl.appendChild(document.createElement('li')).appendChild(document.createTextNode('None in this window.'));
+        }
+
+        document.getElementById('windowSelect').addEventListener('change', loadMetrics);
+        loadMetrics();
+    </script>
+</body>
+</html>

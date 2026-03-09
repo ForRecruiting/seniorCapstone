@@ -1,0 +1,108 @@
+{
+    "field": "Frontend",
+    "modules": [
+        {
+            "name": "Foundations",
+            "subjects": [
+                {
+                    "name": "Web Programming",
+                    "beginner": "Please create the specifications for a simple multi-page website using HTML, CSS, and functional Javascript. The website should have a navbar, some sort of list or grid of items, and Javascript that manipulates the DOM to show content. The primary focus should be on clean semantic HTML structure and CSS layout — students should demonstrate understanding of the box model, flexbox or grid, and basic responsive design.",
+                    "intermediate": "Please create the specifications for a multi-page website using HTML, CSS, and Javascript that calls a basic JSON API to fetch and display data. The primary challenge is CSS — students should implement a polished, responsive visual design with thoughtful typography, a consistent color system, and smooth CSS transitions or hover states. Data manipulation should be minimal (at most filtering or sorting). Provide the API endpoint and documentation.",
+                    "advanced": "Please create the specifications for an advanced multi-page website using HTML, CSS, Javascript, and an API. The Javascript and API integration should be straightforward — the primary challenge is the visual layer. Students should implement rich CSS including custom animations or keyframes, a data visualization (chart, graph, or animated infographic built in pure CSS or a lightweight library like Chart.js), and a fully responsive layout with a documented design system. They must also use Github and Github Pages for deployment.",
+                    "skills": ["html", "css", "Javascript", "API", "Version Control"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=BAx2GaMW2qA",
+                        "https://www.canva.com/design/DAGzuutmFAg/7KJHsqZqjsiUVeRQTC1GRg/edit?utm_content=DAGzuutmFAg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                    ]
+                },
+                {
+                    "name": "Web Design",
+                    "beginner": "Please create the specifications for a Figma project where the student designs a complete 3-page website mockup for a provided topic. They must create a defined color palette, a typography scale (heading, subheading, body, caption), and reusable component frames for at least 3 UI elements (e.g. button, card, navbar). The goal is to understand design before implementation — no code is written.",
+                    "intermediate": "Please create the specifications for a project where the student conducts a UX audit of an existing website of their choice. They should identify at least 5 UX law violations or usability issues (referencing laws such as Fitts's Law, Hick's Law, Miller's Law, etc.), document each with a screenshot and explanation, then produce a revised Figma mockup that addresses each issue.",
+                    "advanced": "Please create the specifications for a full design-to-code project. The student should first design a multi-page web app in Figma with a complete design system (colors, typography, spacing tokens, and component library). Then they implement it in HTML, CSS, and Javascript — the coded result should match the Figma design with high fidelity. They should document any deliberate deviations and why they were made.",
+                    "skills": ["Figma", "UX Laws"],
+                    "resources": [
+                        "https://figma.com",
+                        "https://www.youtube.com/watch?v=fYs2Mdyasuc"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Production Skills",
+            "subjects": [
+                {
+                    "name": "React",
+                    "beginner": "Please create the specifications for a beginner React project that focuses on understanding component architecture. The app should have at least 4-5 components, use useState and useEffect hooks, and pass props between parent and child components. The visual design can be basic — the goal is to internalize how React breaks a UI into reusable, stateful pieces.",
+                    "intermediate": "Please create the specifications for a mid-level React project that fetches data from a real API and manages it across multiple components using hooks and React Router for multi-page navigation. The student is responsible for styling the application using a component library such as Material UI or Tailwind — they should demonstrate understanding of a design system and consistent visual language across routes. Provide the API endpoint and documentation.",
+                    "advanced": "Please create the specifications for an advanced React project that integrates a document database (Firebase or MongoDB via ExpressJS) for real data persistence and includes user authentication. The primary challenge is the frontend experience — students should implement smooth page transitions, loading and error states, animated feedback on interactions, and a fully responsive layout. They must use Github for version control and collaborate with or simulate a backend API handoff.",
+                    "skills": ["Components", "State & Hooks", "Virtual DOM tree", "Routing"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=wIyHSOugGGw",
+                        "https://www.youtube.com/watch?v=Tn6-PIqc4UM&t=70s"
+                    ]
+                },
+                {
+                    "name": "Objective Database",
+                    "beginner": "Please create the specifications for a project where the student builds a simple CRUD application using Firebase Firestore or MongoDB Atlas. They should not use a framework — just HTML, CSS, and vanilla Javascript. The goal is to understand the document model: how collections and documents are structured, and how to read and write data from a frontend without a backend intermediary.",
+                    "intermediate": "Please create the specifications for a mid-level project where the student builds a React app backed by Firebase or MongoDB. The focus is on data relationships — students should model at least 2-3 related collections (e.g. users and posts, or products and reviews) and implement queries that reflect those relationships. They should also implement basic user authentication using Firebase Auth or a JWT-based approach with ExpressJS.",
+                    "advanced": "Please create the specifications for an advanced full-stack Javascript project using React on the frontend and ExpressJS + MongoDB or Firebase on the backend. The student is responsible for the full data flow — schema design, API routes, and frontend integration — as well as blob storage for at least one file type (images, documents, etc.). They should use Github for version control and deploy the frontend separately from the backend.",
+                    "skills": ["Firebase", "MongoDB", "ExpressJS"],
+                    "resources": [
+                        "https://firebase.google.com/",
+                        "https://www.youtube.com/watch?v=keeqnciDVOo",
+                        "https://www.mongodb.com/lp/cloud/atlas/try3?utm_source=bing&utm_campaign=search_bs-pmax_pl_evergreen_atlas_general_prosp_gic-null_ww-multi_ps-all_dv-all_eng_lead&utm_term=www.mongodb.com&utm_medium=cpc_paid_search&utm_ad=b&utm_ad_campaign_id=663563529&adgroup=1312819582020080&cq_cmp=663563529&msclkid=81e4f055e5e71fbc123699270a951a4b"
+                    ]
+                },
+                {
+                    "name": "Styling Systems",
+                    "beginner": "Please create the specifications for a project where the student recreates a provided UI mockup or screenshot using only Tailwind CSS utility classes. No custom CSS allowed. The goal is to internalize Tailwind's design system — spacing scale, color palette, typography, and responsive breakpoints — by building something that already has a defined visual target.",
+                    "intermediate": "Please create the specifications for a mid-level React project that uses Material UI or a comparable component library as the foundation for a dashboard-style application. Students must customize the default theme (colors, typography, component variants) so the result does not look like an out-of-the-box MUI app. The emphasis is on understanding how to work within and extend a design system.",
+                    "advanced": "Please create the specifications for a project where the student builds their own mini component library using Storybook. They should build at least 6 reusable React components (e.g. Button, Card, Modal, Input, Badge, Toast) with documented variants and states in Storybook. Each component should be styled with Tailwind or a CSS-in-JS approach and demonstrate accessibility awareness (keyboard navigation, ARIA labels, focus states).",
+                    "skills": ["Tailwind", "Material UI", "Storybook"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=mr15Xzb1Ook",
+                        "https://www.youtube.com/watch?v=gdlTFPebzAU"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "System Level",
+            "subjects": [
+                {
+                    "name": "Alternative Environments",
+                    "beginner": "Please create the specifications for a project where the student builds a basic desktop or mobile-adjacent UI using either Streamlit (Python) or a simple widget-based framework. The goal is not production output — it is exposure to the idea that UI is not always a browser. They should build a functional data-facing tool (a dashboard, a form processor, or a data explorer) and reflect in writing on how this environment differs from web development.",
+                    "intermediate": "Please create the specifications for a project where the student builds a small Angular application that replicates something they previously built in React. The goal is comparative: they should document the differences between Angular's opinionated structure (modules, services, two-way binding) and React's component model. The app should use Angular's Router and at least one service for data fetching.",
+                    "advanced": "Please create the specifications for a project where the student builds a functional mobile application screen or short user flow using Swift (iOS) or Kotlin (Android). They are not expected to ship a full app — the goal is to understand native UI paradigms: view lifecycle, layout constraints or composables, and navigation. They should write a short reflection comparing native development to their web experience.",
+                    "skills": ["Mobile (Swift/Kotlin)", "Angular", "Desktop (Widgets + Streamlit)"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=nAchMctX4YA",
+                        "https://www.youtube.com/watch?v=a6E5pzst2YE"
+                    ]
+                },
+                {
+                    "name": "UI Patterns",
+                    "beginner": "Please create the specifications for a project where the student builds a complex form-heavy application (e.g. a multi-step signup flow, a survey builder, or a settings panel) using HTML and vanilla Javascript. The focus is on form control patterns — validation, error states, controlled inputs, and user feedback. They should document each form pattern they use and why.",
+                    "intermediate": "Please create the specifications for a project that implements the MVC pattern in a React application. The student should clearly separate concerns — Model (data/state), View (components), and Controller (event handlers/logic) — and document how their file structure reflects that separation. The project should be complex enough that the separation provides a clear organizational benefit.",
+                    "advanced": "Please create the specifications for a project that implements the MVP pattern where the Presenter is fully decoupled from the View. The student should build a React app where the Presenter logic is independently testable — meaning it has no direct dependency on React components. They should write at least 3 unit tests for the Presenter layer and document their architectural decisions.",
+                    "skills": ["Forms & Control", "MVC", "MVP"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=tm_paZsPsrI",
+                        "http://linkedin.com/learning/software-architecture-patterns-for-developers-25635719/monolith?resume=false&u=51852513",
+                        "https://www.youtube.com/watch?v=X6RRjByY5Nk"
+                    ]
+                },
+                {
+                    "name": "Deployment",
+                    "advice": "Go through an existing frontend project and implement component testing using React Testing Library or a comparable tool. Write tests for at least 3 components covering render output, user interaction, and conditional states. Then deploy the project using a static hosting platform such as Vercel or Netlify, and document the deployment pipeline. If the project has international users in scope, implement basic localization for at least 2 languages using i18next or a comparable library.",
+                    "skills": ["Localization", "Docker", "Testing (Component & Blackbox)"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=VMXoqgbrxJQ",
+                        "https://www.youtube.com/watch?v=Gjnup-PuquQ"
+                    ]
+                }
+            ]
+        }
+    ]
+}

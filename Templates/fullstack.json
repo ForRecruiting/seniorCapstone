@@ -1,0 +1,117 @@
+{
+    "field": "Fullstack",
+    "modules": [
+        {
+            "name": "Foundations",
+            "subjects": [
+                {
+                    "name": "Web Programming",
+                    "beginner": "Please create the specifications for a simple multi-page website using HTML, CSS, and functional Javascript. The website should have a navbar, some sort of list or grid of items, and Javascript that manipulates the DOM to show content. The primary focus should be on clean semantic HTML structure, CSS layout fundamentals, and understanding how the browser renders and responds to user interaction.",
+                    "intermediate": "Please create the specifications for a multi-page website using HTML, CSS, and Javascript that calls a basic JSON API to fetch and display data. The student should handle both the data-fetching logic and the visual presentation — sorting or filtering the data and displaying it with a clean, responsive layout. Provide the API endpoint and documentation.",
+                    "advanced": "Please create the specifications for an advanced multi-page website using HTML, CSS, Javascript, and an API. Push both the Javascript logic and the visual layer — students should handle complex data transformation or chained API calls on the backend side while also implementing a polished UI with CSS animations, responsive design, and thoughtful UX. They must use Github and Github Pages for deployment.",
+                    "skills": ["html", "css", "Javascript", "API", "Version Control"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=BAx2GaMW2qA",
+                        "https://www.canva.com/design/DAGzuutmFAg/7KJHsqZqjsiUVeRQTC1GRg/edit?utm_content=DAGzuutmFAg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                    ]
+                },
+                {
+                    "name": "Database",
+                    "beginner": "Please create the specifications for a medium scale Python project that requires the user to simulate both a relational and a document database in technology-agnostic code using Python classes, lists, and dictionaries. The student should implement at least two distinct data models — one that reflects a table/row structure and one that reflects a nested document structure — and write terminal functions to query each. The goal is to understand the conceptual difference between database types before touching any real database technology.",
+                    "intermediate": "Please create the specifications for a project where the student works with both a SQL database and a document database side by side. They should design a SQL schema with 3 or more tables, set keys, and write stored procedures for core application cases. They should also set up a Firebase or MongoDB collection that stores a different category of data for the same application. The goal is to understand when each database type is the right tool — not just how to use them.",
+                    "advanced": "Please create the specifications for a Python project that integrates both a relational database (via SQLAlchemy or similar) and a document database (Firebase Admin or MongoDB) into a single application. The student is responsible for deciding which data belongs in which store and justifying that decision in their documentation. Application logic should pull from both sources and output meaningful, combined results to the terminal.",
+                    "skills": ["relational", "objective", "document"],
+                    "resources": [
+                        "https://firebase.google.com/",
+                        "https://www.mongodb.com/lp/cloud/atlas/try3?utm_source=bing&utm_campaign=search_bs-pmax_pl_evergreen_atlas_general_prosp_gic-null_ww-multi_ps-all_dv-all_eng_lead&utm_term=www.mongodb.com&utm_medium=cpc_paid_search&utm_ad=b&utm_ad_campaign_id=663563529&adgroup=1312819582020080&cq_cmp=663563529&msclkid=81e4f055e5e71fbc123699270a951a4b"
+                    ]
+                },
+                {
+                    "name": "Networking",
+                    "beginner": "Please create the specifications for a technology-agnostic written and diagramming project where the student maps out the full lifecycle of a web request — from a user typing a URL into a browser to a response being rendered on screen. They should label and explain each layer: DNS resolution, IP addressing, TCP handshake, HTTP request/response, and port routing. No code is written — the deliverable is a detailed annotated diagram and written explanation.",
+                    "intermediate": "Please create the specifications for a project where the student builds a simple multi-route HTTP server from scratch using Python's built-in socket library — no Flask, no frameworks. They should manually handle GET and POST requests, parse headers, and return valid HTTP responses. The goal is to understand what frameworks like Flask are actually abstracting away by building a primitive version of one.",
+                    "advanced": "Please create the specifications for a project where the student builds a small networked application that demonstrates a real client-server architecture — for example a basic chat server, a file transfer tool, or a multi-client notification system. They should handle multiple connections, manage ports explicitly, and implement basic error handling for dropped connections or malformed requests. They should document the networking decisions they made and why.",
+                    "skills": ["HTTPS", "DNS/Addressing", "Client-server model", "Ports"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=UVR9lhUGAyU",
+                        "https://www.youtube.com/watch?v=h5vq9hFROEA"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Production Skills",
+            "subjects": [
+                {
+                    "name": "React (Frontend Framework)",
+                    "beginner": "Please create the specifications for a beginner React project that focuses on component architecture. The app should have at least 4-5 components, use useState and useEffect hooks, and pass props between parent and child components. The student should connect their React frontend to a simple static JSON file or mock data source — no backend yet. The goal is to internalize how React manages and flows data through a component tree.",
+                    "intermediate": "Please create the specifications for a mid-level React project that fetches data from a real REST API and manages state across multiple components using hooks and React Router for multi-page navigation. The student should also implement basic loading and error states. The visual design should be clean and consistent — students may use Tailwind or a component library. Provide the API endpoint and documentation.",
+                    "advanced": "Please create the specifications for an advanced React frontend that connects to a Flask or FastAPI backend built by the same student. The React app should handle user authentication state (login/logout), protected routes, and at least one form that submits data to the backend. Students should use Github for version control with a clear separation between the frontend and backend repositories or directories.",
+                    "skills": ["Components", "State & Hooks", "Virtual DOM tree", "Routing"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=wIyHSOugGGw",
+                        "https://www.youtube.com/watch?v=Tn6-PIqc4UM&t=70s"
+                    ]
+                },
+                {
+                    "name": "Flask/FastAPI (Backend Framework)",
+                    "beginner": "Please create the specifications for a Python Flask or FastAPI project where the developer simulates a database using Python objects and dictionaries stored as global variables. The backend should expose at least 3 routes that serve data to a simple HTML, CSS, and Javascript frontend. The goal is to understand the request-response cycle and how a backend structures and delivers data — before any real database is involved.",
+                    "intermediate": "Please create the specifications for a Python Flask or FastAPI project where the student connects a real database (relational or document) using a Python library such as SQLAlchemy or Firebase Admin. The backend should serve data to a React frontend and implement basic login and signup functionality. The student is responsible for both the backend routes and the frontend integration — this is a fullstack project.",
+                    "advanced": "Please create the specifications for a production-minded Flask or FastAPI project where the student builds a fullstack application using React on the frontend. The backend should connect to both a relational database and a document database, handling different data types for each. The project should include login/signup, blob storage for at least one file type, and use Github for version control with clear documentation of the API routes.",
+                    "skills": ["templates", "app routes"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=5aYpkLfkgRE",
+                        "https://www.canva.com/design/DAG9YiH47As/lse_bzvMyszOa9OQgXPR0A/edit?utm_content=DAG9YiH47As&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                    ]
+                },
+                {
+                    "name": "Specialty",
+                    "beginner": "Please create the specifications for a multi-page HTML and CSS website that thoroughly explains the specialty theme in question — its core concepts, tools, and real-world applications. No advanced coding required. The goal is for the student to deeply research and clearly communicate the domain before building anything in it.",
+                    "intermediate": "For the specialty theme in question, create specifications for a project that uses only the tools most commonly seen in that specialty — for example a pure Colab notebook for AI/ML, an R Studio analysis for data science, or a Biopython pipeline for bioinformatics. This project should be beginner to mid-level in scope and focused entirely on domain fluency, not web integration.",
+                    "advanced": "Create specifications for a project that integrates the tools and knowledge from the specialty theme into a Flask or FastAPI + React fullstack application. The backend should do the domain-specific heavy lifting (model inference, data pipeline, analysis) and the frontend should present the results in a clear, usable interface. This should be a project realistic for a junior-level developer working in that specialty.",
+                    "skills": ["Bio Informatics", "Data Science", "AI/ML"],
+                    "resources": [
+                        "https://www.canva.com/design/DAG1FWs_ZNU/q2Abj_NSy0u4NE_1U-XvJg/edit?utm_content=DAG1FWs_ZNU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
+                        "https://www.youtube.com/watch?v=keeqnciDVOo"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "System Level",
+            "subjects": [
+                {
+                    "name": "System Pattern",
+                    "beginner": "Your goal is to make an assignment that tests the student's understanding of different system patterns. The summary should describe a project that could reasonably be built in multiple ways. In the components section, instruct them to write detailed preemptive documentation describing which system pattern they would use (Monolith, N-Tier, or Service-Oriented) and why it fits the problem. In the steps section, instruct them to explain which technologies they would use for each layer and why — no code required.",
+                    "intermediate": "Create project specifications for a fullstack project that uses either an N-Tier or Service-Oriented architecture. The project should be structured in a way where the chosen pattern provides a clear organizational advantage — for example a service-oriented design where the frontend, backend API, and database layer are each independently replaceable. The student should document the boundaries between each tier or service.",
+                    "advanced": "Create project specifications for a fullstack project that uses a more advanced system pattern — either a distributed system approach or an event-driven service-oriented architecture. The project should be realistic enough that the complexity of the pattern is justified by the problem being solved. The student should deploy each service or tier independently and document how they communicate.",
+                    "skills": ["Service Oriented", "N-Tier"],
+                    "resources": [
+                        "http://linkedin.com/learning/software-architecture-patterns-for-developers-25635719/monolith?resume=false&u=51852513",
+                        "https://quizlet.com/1128164541/system-patterns-flash-cards/?i=30xen6&x=1jqt"
+                    ]
+                },
+                {
+                    "name": "Product Management",
+                    "beginner": "Please create the specifications for a written project where the student takes an existing app or digital product they use regularly and writes a product brief for a new feature. The brief should include: the problem being solved, the target user, proposed solution, key tradeoffs considered, and a rough success metric. No code is written — the deliverable is a 1-2 page product document written as if presenting to a team.",
+                    "intermediate": "Please create the specifications for a project where the student conducts a simulated customer discovery process for a product idea of their choosing. They should write 5 user interview questions, simulate or conduct 2-3 short interviews, synthesize the findings, and revise their original product idea based on what they learned. The deliverable is a short product requirements document (PRD) that reflects both their original thinking and how it evolved.",
+                    "advanced": "Please create the specifications for a project where the student scopes, pitches, and builds a small fullstack application from a product management perspective. Before writing any code they must produce a one-pager covering the business case, user personas, core feature set, and key technical tradeoffs. Then they build a working MVP that reflects those scoping decisions — and write a retrospective on what they would have done differently if given more time or resources.",
+                    "skills": ["Tradeoffs", "Customer Developer Communication", "Business Impact"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=U-lYLSlYU1o",
+                        "https://www.youtube.com/watch?v=5nAeyqNuZYU"
+                    ]
+                },
+                {
+                    "name": "Deployment",
+                    "advice": "Go through an existing fullstack project and implement both unit tests for backend logic and integration tests that cover at least one full request-response cycle from frontend to database. Apply at least one reliability pattern (retry logic, circuit breaker, or graceful degradation). Then containerize the application using Docker and deploy it using a container platform. Document the deployment pipeline and any reliability decisions made.",
+                    "skills": ["Reliability Pattern", "Docker", "Testing (Unit & Integration)"],
+                    "resources": [
+                        "https://www.youtube.com/watch?v=R2FT5edyKOg",
+                        "https://quizlet.com/1129578361/reliability-patterns-flash-cards/?i=30xen6&x=1jqt"
+                    ]
+                }
+            ]
+        }
+    ]
+}

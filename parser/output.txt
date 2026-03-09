@@ -1,0 +1,240 @@
+Left derivation for sum = ( 8 + 6 );
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is variable
+Next token is at position 2 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 is (
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 4 Next lexeme is number
+Next token is at position 5 Next lexeme is add-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 6 Next lexeme is number
+Next token is at position 7 is )
+
+Left derivation for 7 = ( hello + 6 );
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is number
+Next token is at position 2 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 is (
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 4 Next lexeme is variable
+Next token is at position 5 Next lexeme is add-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 6 Next lexeme is number
+Next token is at position 7 is )
+
+Left derivation for 1876 * 6 = 9;
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is number
+Next token is at position 2 Next lexeme is mult-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 Next lexeme is number
+Next token is at position 4 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 5 Next lexeme is number
+
+Left derivation for sum = ( 8 + 6 );
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is variable
+Next token is at position 2 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 is (
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 4 Next lexeme is number
+Next token is at position 5 Next lexeme is add-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 6 Next lexeme is number
+Next token is at position 7 is )
+
+Left derivation for 7 = ( hello + 6 );
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is number
+Next token is at position 2 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 is (
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 4 Next lexeme is variable
+Next token is at position 5 Next lexeme is add-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 6 Next lexeme is number
+Next token is at position 7 is )
+
+Left derivation for 1876 * 6 = 9;
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is number
+Next token is at position 2 Next lexeme is mult-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 Next lexeme is number
+Next token is at position 4 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 5 Next lexeme is number
+
+Left derivation for sum = ( 8 + 6 );
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is variable
+Next token is at position 2 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 is (
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 4 Next lexeme is number
+Next token is at position 5 Next lexeme is add-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 6 Next lexeme is number
+Next token is at position 7 is )
+
+Left derivation for 7 = ( hello + 6 );
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is number
+Next token is at position 2 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 is (
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 4 Next lexeme is variable
+Next token is at position 5 Next lexeme is add-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 6 Next lexeme is number
+Next token is at position 7 is )
+
+Left derivation for 1876 * 6 = 9;
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 1 Next lexeme is number
+Next token is at position 2 Next lexeme is mult-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 3 Next lexeme is number
+Next token is at position 4 Next lexeme is equal-op
+Enter <expr>
+Enter <sub>
+Enter <mult>
+Enter <div>
+Enter <eq>
+Next token is at position 5 Next lexeme is number
+

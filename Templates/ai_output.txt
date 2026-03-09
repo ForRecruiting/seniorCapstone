@@ -1,0 +1,27 @@
+title: Data Science Explained: A Multi-Page Educational Website
+
+summary: This project is a multi-page HTML and CSS website designed to clearly and thoroughly 
+explain the field of Data Science to beginners. The site should be informational, visually 
+structured, and easy to navigate, focusing on concepts rather than interactive applications. 
+Rules include using only HTML and CSS (no JavaScript), maintaining consistent styling across 
+all pages, using semantic HTML elements, and ensuring content is written in clear, accessible 
+language suitable for learners with minimal technical background.
+
+components: 
+1. Home Page: Introduces Data Science, its importance, and the purpose of the website
+2. What is Data Science Page: Defines Data Science and explains its core goals and history
+3. Data Science Process Page: Breaks down the typical workflow including data collection, cleaning, analysis, and communication
+4. Tools and Technologies Page: Describes common tools such as Python, R, SQL, and visualization libraries
+5. Applications of Data Science Page: Explains real-world use cases such as healthcare, finance, marketing, and AI
+6. Careers in Data Science Page: Outlines common roles, required skills, and learning paths
+7. Ethics and Challenges Page: Discusses data privacy, bias, and limitations in data-driven decision making
+
+steps: 
+1. Define the overall site structure and decide how many pages are needed to fully explain Data Science
+2. Create a consistent HTML layout template using semantic elements like header, nav, main, section, and footer
+3. Design a global CSS file that controls typography, colors, spacing, and layout for all pages
+4. Build the Home page first to establish navigation links and visual consistency
+5. Develop each content page one at a time, focusing on clear explanations and logical content flow
+6. Use headings, paragraphs, lists, and images to break complex ideas into understandable sections
+7. Ensure all pages link correctly through a shared navigation menu
+8. Review the site for clarity, consistency, and completeness, refining content and styling as needed

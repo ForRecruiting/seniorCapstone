@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <p><a href="/home">Home</a></p>
+        <p><a href="/allprojects">All Projects</a></p>
+        <p><a href="/projectMaker">Make Project</a></p>
+        <p><a href="/logout">Log out</a></p>
+        <p><a href="/productivity">Productivity</a></p>
+    </nav>
+    <h1>Make Project</h1>
+    <label>Project Title: <input id='projectTitle' type='text' id='projectTitle'/></label><br>
+    <label>Project Summary: <input id='projectSummary' type='text' id='projectSummary'/></label><br>
+    <button onclick="addStep()">Add Step</button>
+    <button onclick="removeStep()">Remove Step</button>
+    <div id="projectSteps">
+    </div>
+    <button onclick="addComponent()">Add Component</button>
+    <button onclick="removeComponent()">Remove Component</button>
+    <div id="projectComponents"></div>
+    <button onclick="makeProject()">Make Project</button>
+    <script>
+        var numberOfSteps = 0;
+        var numberOfComponents = 0;
+        function idemKey(){ return 'idem-'+Date.now()+'-'+Math.random().toString(36).slice(2); }
+        function removeStep(){
+            if (numberOfSteps > 0){
+                steps = document.getElementById(`stepDescription${numberOfSteps - 1}`);
+                steps.remove();
+                numberOfSteps--;
+            }
+        }
+        function addStep(){
+            steps = document.getElementById('projectSteps');
+            steps.innerHTML += `<label>Step Description: <input id='stepDescription${numberOfSteps}' type='text' id='stepDescription'/></label><br>`;
+            numberOfSteps++;
+        }
+        function addComponent(){
+            components = document.getElementById('projectComponents');
+            components.innerHTML += `<label>Component Name: <input id='componentName${numberOfComponents}' type='text' id='componentName'/></label><br>`;
+            numberOfComponents++;
+        }
+        function removeComponent(){
+            if (numberOfComponents > 0){
+                components = document.getElementById(`componentName${numberOfComponents - 1}`);
+                components.remove();
+                numberOfComponents--;
+            }
+        }
+        function makeProject(){
+            projectTitle = document.getElementById('projectTitle').value;
+            projectSummary = document.getElementById('projectSummary').value;
+            project = {
+                steps: [],
+                components: [],
+                title: projectTitle,
+                summary: projectSummary
+            }
+            for (let i = 0; i < numberOfSteps; i++){
+                project.steps.push(document.getElementById(`stepDescription${i}`).value);
+            }
+            for (let i = 0; i < numberOfComponents; i++){
+                project.components.push(document.getElementById(`componentName${i}`).value);
+            }
+            fetch('/createProject', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey() },
+                body: JSON.stringify(project)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                window.location.href = '/allprojects';
+            });
+          
+        }
+    </script>
+</body>
+</html>

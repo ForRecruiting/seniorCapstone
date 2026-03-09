@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+        nav a { margin: 0; }
+        nav p { display: inline-block; margin: 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/allprojects">All Projects</a>
+        <a href="/projectMaker">Make Project</a>
+        <a href="/logout">Log out</a>
+        <a href="/productivity">Productivity</a>
+    </nav>
+        <div id="dropdown"></div>
+        <div id="result"></div>
+
+
+
+        
+    <script>
+        const input = localStorage.getItem('field');
+        let topic = "";
+        function idemKey(){ return 'idem-'+Date.now()+'-'+Math.random().toString(36).slice(2); }
+        fetch("/getRoadmap", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": idemKey()
+        },
+        body: JSON.stringify({topic: input})
+        })
+        .then(response => response.json()) 
+        .then(data => {
+            topic = (typeof data.info === 'string') ? JSON.parse(data.info) : data.info;
+            var dropdown = document.getElementById("dropdown");
+            const radioSpecs = [];
+            let output = `<h2 id="field-name">${topic["field"]}</h2>`;
+            for (const module of (topic["modules"] || [])) {
+                output += `<h3>${module["name"]}</h3>`;
+                for (const subject of (module["subjects"] || [])) {
+                    output += `<details>`;
+                    output += `<summary>${subject["name"]}</summary>`;
+                    
+                    if(subject["beginner"]){
+                        const specIndex = radioSpecs.push({
+                            subjectName: subject["name"],
+                            beginner: subject["beginner"],
+                            intermediate: subject["intermediate"],
+                            advanced: subject["advanced"]
+                        }) - 1;
+                        output+=`<div class="form-host" data-spec-index="${specIndex}"></div>`;
+                    }
+                    output+='<p>Skills: <ul>'
+                    for (const skill of (subject["skills"] || [])) {
+                        output += `<li>${skill}</li>`;
+                    }
+                    output+='</ul></p>'
+                    output+='</p><p>Resources:</p>'
+                    output+='<ul>'
+                    for (const resource of (subject["resources"] || [])) {
+                        output += `<li><a href="${resource}" target="_blank" rel="noopener noreferrer">${resource}</a></li>`;
+                    }
+                    output+='</ul></p>'
+                    output+='</p>'
+                    output += `</details>`;
+                }
+            }
+            dropdown.innerHTML = output;
+
+            // Build forms with DOM API to avoid attribute escaping issues
+            document.querySelectorAll('.form-host').forEach(function(host){
+                const idx = Number(host.getAttribute('data-spec-index'));
+                const spec = radioSpecs[idx];
+                if (!spec) return;
+                const form = document.createElement('form');
+                form.className = 'roadmap-form';
+                const group = 'level-' + String(spec.subjectName).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+
+                function addRadio(value, labelText, levelKey) {
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = group;            // existing
+                    input.value = value;           // existing prompt text
+                    input.dataset.level = levelKey; // NEW: store level
+                    label.appendChild(input);
+                    label.append(' ' + labelText);
+                    form.appendChild(label);
+                    form.appendChild(document.createTextNode(' '));
+                }
+
+                addRadio(spec.beginner, 'Beginner', 'beginner');
+                addRadio(spec.intermediate, 'Intermediate', 'intermediate');
+                addRadio(spec.advanced, 'Advanced', 'advanced');
+                form.appendChild(document.createElement('br'));
+
+                const topicLabel = document.createElement('label');
+                topicLabel.textContent = 'Topic: ';
+                const topicInput = document.createElement('input');
+                topicInput.type = 'text';
+                topicInput.className = 'topic-input';
+                topicInput.id = spec.subjectName;
+                topicLabel.appendChild(topicInput);
+                form.appendChild(topicLabel);
+
+                const btn = document.createElement('button');
+                btn.type = 'submit';
+                btn.textContent = 'Make Project';
+                form.appendChild(btn);
+
+                host.replaceWith(form);
+            });
+        })
+        .catch(error => {
+            console.error("POST error:", error);
+        });
+
+        document.addEventListener('submit', function(event) {
+                if (!event.target.matches('.roadmap-form')) return;
+                event.preventDefault();
+                const form = event.target;
+                const topicInput = form.querySelector('.topic-input');
+                const usersubject = topicInput.id;
+                const topic = topicInput ? topicInput.value.trim() : '';
+                const selected = form.querySelector('input[type="radio"]:checked');
+                const level = selected?.dataset.level; // 'beginner' | 'intermediate' | 'advanced'
+                
+                if (!selected) {
+                    console.warn('No level selected');
+                    return;
+                }
+                const userprompt = `${selected.value}. The theme of the project is ${topic}. `;
+                const field = document.getElementById('field-name').textContent;
+                fullPrompts = {
+                    prompt: userprompt,
+                    subject: usersubject,
+                    fieldName: field,
+                    level: level,
+                    topic: topic
+                }
+                console.log(fullPrompts);
+                fetch("/makeProject", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Idempotency-Key": idemKey()
+                    },
+                    body: JSON.stringify(fullPrompts)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('AI response:', data);
+                    if (data && data.message) {
+                        result.innerHTML = data.message;
+                    } else if (data && data.error) {
+                        result.innerHTML = 'API error: ' + data.error;
+                    } else {
+                        result.innerHTML = 'Unknown API response';
+                    }
+                    window.location.href = "/project.pdf";
+                })
+                .catch(error => {
+                    result.innerHTML = 'API error: ' + error;
+                });
+            });
+    </script>
+</body>
+</html>
